@@ -22,6 +22,25 @@ class CircularDoublyLinkedList:
             new_element.next = self.head
             self.head.previous = new_element
 
+    def delete_element(self, data):
+        if not self.head:
+            return False
+        current = self.head
+        while True:
+            if current.data == data:
+                if current.next == current:
+                    self.head = None
+                else:
+                    current.previous.next = current.next
+                    current.next.previous = current.previous
+                    if current == self.head:
+                        self.head = current.next
+                return True
+            current = current.next
+            if current == self.head:
+                break
+        return False
+
     def get_elements(self, K):
         if not self.head:
             return []
