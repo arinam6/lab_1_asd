@@ -34,4 +34,6 @@ class CircularDoublyLinkedList:
             if sum >= K:
                 break
             current_element = current_element.next
+            if current_element == self.head:
+                break
         return result
